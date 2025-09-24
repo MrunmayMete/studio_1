@@ -7,7 +7,7 @@ export default function LeaderboardPage() {
   return (
     <Card>
         <CardHeader>
-            <CardTitle className="font-headline text-4xl">Leaderboard</d-title>
+            <CardTitle className="font-headline text-4xl">Leaderboard</CardTitle>
             <CardDescription>See who's leading the charge in the Green Guardian Quest!</CardDescription>
         </CardHeader>
         <CardContent>
