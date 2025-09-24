@@ -19,7 +19,7 @@ export default function Home() {
           <CardHeader className="items-center text-center">
             <Logo iconSize="h-24 w-48" />
             <CardTitle className="font-headline text-5xl text-primary sr-only">
-              EcoVidya
+              EcoVIdya
             </CardTitle>
             <CardDescription className="pt-2 text-base text-foreground/80">
               The Green Guardian Quest

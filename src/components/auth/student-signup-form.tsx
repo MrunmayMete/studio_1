@@ -52,7 +52,7 @@ export function StudentSignupForm() {
     console.log(values);
      toast({
       title: "Account Created!",
-      description: "Welcome to EcoVidya! Redirecting to your dashboard...",
+      description: "Welcome to EcoVIdya! Redirecting to your dashboard...",
     });
     router.push("/student/dashboard");
   }

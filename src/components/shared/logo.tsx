@@ -7,7 +7,7 @@ const EcoVidyaLogo = ({ className }: { className?: string }) => (
         viewBox="0 0 456 123"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        aria-label="EcoVidya Logo"
+        aria-label="EcoVIdya Logo"
         preserveAspectRatio="xMidYMid meet"
     >
         <path d="M110.831 6.5C110.831 15.3333 103.958 33 85.3311 33C66.7041 33 58.3311 15.3333 58.3311 6.5C58.3311 -2.33333 66.7041 1.08333 85.3311 1C103.958 0.916667 110.831 -2.33333 110.831 6.5Z" fill="#B7D3A6"/>
