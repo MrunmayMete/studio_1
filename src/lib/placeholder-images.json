@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "student-avatar-1",
+      "description": "Default student avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg2OTE2MTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "tree-plantation-1",
+      "description": "Student planting a tree",
+      "imageUrl": "https://images.unsplash.com/photo-1641320201668-1b2bedb4a066?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dHJlZSUyMHBsYW50aW5nfGVufDB8fHx8MTc1ODcxMjYwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tree planting"
+    },
+    {
+      "id": "leaky-tap-1",
+      "description": "A leaky water tap",
+      "imageUrl": "https://images.unsplash.com/photo-1560673429-b9b9338a360a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsZWFreSUyMHRhcHxlbnwwfHx8fDE3NTg3MzY3MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leaky tap"
+    },
+    {
+      "id": "garbage-pile-1",
+      "description": "A pile of garbage that needs cleaning",
+      "imageUrl": "https://images.unsplash.com/photo-1507560461415-997cd00bfd45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnYXJiYWdlJTIwcGlsZXxlbnwwfHx8fDE3NTg2MzczNDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "garbage pile"
+    },
+    {
+      "id": "timeline-post-1",
+      "description": "Another tree planting photo for timeline",
+      "imageUrl": "https://images.unsplash.com/photo-1727079663654-ea14529bc21f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxuYXR1cmUlMjBoYW5kc3xlbnwwfHx8fDE3NTg3MzY3MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature hands"
+    },
+    {
+      "id": "timeline-post-2",
+      "description": "Cleaning up a local park",
+      "imageUrl": "https://images.unsplash.com/photo-1651743673391-5f26d56cc7ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwYXJrJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzU4NzM2NzAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "park cleaning"
+    },
+    {
+      "id": "timeline-post-3",
+      "description": "Watering plants",
+      "imageUrl": "https://images.unsplash.com/photo-1598880940371-c756e015fea1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3YXRlcmluZyUyMHBsYW50c3xlbnwwfHx8fDE3NTg2OTQzMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "watering plants"
+    },
+    {
+      "id": "india-map-bg",
+      "description": "Stylized texture for India map",
+      "imageUrl": "https://images.unsplash.com/photo-1552083375-1447ce886485?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "map texture"
+    }
+  ]
 }
