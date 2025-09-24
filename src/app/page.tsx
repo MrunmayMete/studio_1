@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
-import { Sprout } from "lucide-react";
 import Image from "next/image";
 import placeholderImage from "@/lib/placeholder-images.json";
+import { Logo } from "@/components/shared/logo";
 
 export default function Home() {
   return (
@@ -17,10 +17,8 @@ export default function Home() {
       <div className="relative flex min-h-screen flex-col items-center justify-center p-4">
         <Card className="w-full max-w-sm rounded-2xl border-2 border-primary/20 bg-card/80 shadow-2xl backdrop-blur-sm">
           <CardHeader className="items-center text-center">
-            <div className="mb-4 rounded-full bg-primary p-4 text-primary-foreground">
-              <Sprout className="h-12 w-12" />
-            </div>
-            <CardTitle className="font-headline text-5xl text-primary">
+            <Logo iconSize="h-24 w-48" />
+            <CardTitle className="font-headline text-5xl text-primary sr-only">
               EcoVidya
             </CardTitle>
             <CardDescription className="pt-2 text-base text-foreground/80">

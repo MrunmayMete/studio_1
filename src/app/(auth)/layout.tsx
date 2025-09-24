@@ -16,7 +16,9 @@ export default function AuthLayout({
         className="object-cover opacity-20"
       />
       <div className="relative z-10 w-full max-w-md">
-        <Logo className="mb-6 justify-center" iconSize="h-10 w-10" textSize="text-5xl" />
+        <div className="mb-6 flex justify-center">
+          <Logo iconSize="h-24 w-48" />
+        </div>
         <Card className="rounded-2xl shadow-xl">
             {children}
         </Card>
