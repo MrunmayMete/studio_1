@@ -3,7 +3,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import Link from "next/link";
 import Image from "next/image";
 import placeholderImage from "@/lib/placeholder-images.json";
-import { Logo } from "@/components/shared/logo";
 
 export default function Home() {
   return (
@@ -17,7 +16,13 @@ export default function Home() {
       <div className="relative flex min-h-screen flex-col items-center justify-center p-4">
         <Card className="w-full max-w-sm rounded-2xl border-2 border-primary/20 bg-card/80 shadow-2xl backdrop-blur-sm">
           <CardHeader className="items-center text-center">
-            <Logo iconSize="h-24 w-48" />
+            <Image
+                src="/logo.jpg"
+                alt="EcoVIdya Logo"
+                width={192}
+                height={96}
+                className="mb-4"
+              />
             <CardTitle className="font-headline text-5xl text-primary sr-only">
               EcoVIdya
             </CardTitle>
