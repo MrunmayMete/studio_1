@@ -28,9 +28,8 @@ export function IndiaMap() {
                     <Image 
                         src={mapBg.imageUrl} 
                         alt={mapBg.imageHint} 
-                        layout="fill" 
-                        objectFit="cover" 
-                        className="opacity-10"
+                        fill
+                        className="object-cover opacity-10"
                     />
                 )}
                 <svg
