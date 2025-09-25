@@ -3,10 +3,20 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib/utils";
-import { LogOut, Menu, Star, Users } from "lucide-react";
+import { LogOut, Menu, Star, School, User } from "lucide-react";
 import Link from "next/link";
 import { teachers } from "@/lib/mock-data";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ModeToggle } from "../mode-toggle";
+
 
 const teacher = teachers[0];
 
@@ -53,19 +63,44 @@ export function TeacherHeader() {
             <span className="font-bold text-lg">{teacher.ecoPoints}</span>
             <span className="text-sm text-muted-foreground">EP</span>
         </div>
-        <div className="flex items-center gap-3">
-            <Avatar className="h-9 w-9 border-2 border-primary/50">
-                <AvatarImage src={teacher.avatarUrl} alt={teacher.name} />
-                <AvatarFallback>{getInitials(teacher.name)}</AvatarFallback>
-            </Avatar>
-            <span className="hidden font-medium sm:inline">{teacher.name}</span>
-        </div>
-         <Link href="/" passHref>
-          <Button variant="ghost" size="icon">
-            <LogOut className="h-5 w-5" />
-            <span className="sr-only">Logout</span>
-          </Button>
-        </Link>
+        
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+                <Avatar className="h-9 w-9 border-2 border-primary/50">
+                    <AvatarImage src={teacher.avatarUrl} alt={teacher.name} />
+                    <AvatarFallback>{getInitials(teacher.name)}</AvatarFallback>
+                </Avatar>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-64" align="end" forceMount>
+            <DropdownMenuLabel className="font-normal">
+              <div className="flex flex-col space-y-1">
+                <p className="text-sm font-medium leading-none">{teacher.name}</p>
+                <p className="text-xs leading-none text-muted-foreground">
+                  {teacher.teacherId}
+                </p>
+              </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+             <DropdownMenuItem className="flex items-start gap-2 cursor-default">
+                <School className="w-4 h-4 mt-1 text-muted-foreground" />
+                <span className="text-sm">{teacher.school}</span>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <div className="flex items-center justify-between px-2 py-1.5">
+                <span className="text-sm font-medium">Theme</span>
+                <ModeToggle />
+            </div>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/">
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Log out</span>
+              </Link>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );
