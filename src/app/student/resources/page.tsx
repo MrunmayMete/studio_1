@@ -1,7 +1,9 @@
+
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { BookOpen, HelpCircle, Video } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const resources = [
   {
@@ -26,10 +28,21 @@ const resources = [
     title: "Quiz: Know Your Waste",
     type: "Quiz",
     icon: HelpCircle,
-    duration: "10 Questions",
+    duration: "5 Questions",
     points: 10,
     thumbnail: "https://picsum.photos/seed/resource3/600/400",
-    imageHint: "question mark"
+    imageHint: "question mark",
+    quizTopic: "Waste Management"
+  },
+  {
+    title: "Quiz: Forest Ecosystems",
+    type: "Quiz",
+    icon: HelpCircle,
+    duration: "5 Questions",
+    points: 10,
+    thumbnail: "https://picsum.photos/seed/resource4/600/400",
+    imageHint: "forest wildlife",
+    quizTopic: "Forest Ecosystems"
   }
 ];
 
@@ -60,8 +73,12 @@ export default function ResourcesPage() {
                 </CardDescription>
               </CardHeader>
               <CardFooter className="mt-auto">
-                <Button className="w-full">
-                  {resource.type === 'Quiz' ? 'Start Quiz' : 'View Resource'}
+                <Button className="w-full" asChild>
+                  {resource.type === 'Quiz' ? (
+                     <Link href={`/student/quiz/${encodeURIComponent(resource.quizTopic || resource.title)}`}>Start Quiz</Link>
+                  ) : (
+                    <Link href="#">View Resource</Link>
+                  )}
                 </Button>
               </CardFooter>
             </Card>
