@@ -6,7 +6,7 @@ export function Logo({ className, iconSize = "w-40 h-20" }: { className?: string
   return (
     <Link href="/" className={cn("flex items-center justify-center", className)}>
       <div className={cn("relative", iconSize)}>
-        <Image src="/logo.jpg" alt="EcoVIdya Logo" fill className="object-contain" />
+        <Image src="/logo.jpg" alt="EcoVIdya Logo" width={192} height={96} className="object-contain" />
       </div>
     </Link>
   );
