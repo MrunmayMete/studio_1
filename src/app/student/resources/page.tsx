@@ -13,7 +13,8 @@ const resources = [
     duration: "5 min",
     points: 5,
     thumbnail: "https://picsum.photos/seed/resource1/600/400",
-    imageHint: "recycling animation"
+    imageHint: "recycling animation",
+    topic: "The Importance of Recycling",
   },
   {
     title: "Water Conservation 101",
@@ -22,7 +23,8 @@ const resources = [
     duration: "10 min read",
     points: 5,
     thumbnail: "https://picsum.photos/seed/resource2/600/400",
-    imageHint: "water drop"
+    imageHint: "water drop",
+    topic: "Water Conservation",
   },
   {
     title: "Quiz: Know Your Waste",
@@ -32,7 +34,7 @@ const resources = [
     points: 10,
     thumbnail: "https://picsum.photos/seed/resource3/600/400",
     imageHint: "question mark",
-    quizTopic: "Waste Management"
+    topic: "Waste Management"
   },
   {
     title: "Quiz: Forest Ecosystems",
@@ -42,7 +44,7 @@ const resources = [
     points: 10,
     thumbnail: "https://picsum.photos/seed/resource4/600/400",
     imageHint: "forest wildlife",
-    quizTopic: "Forest Ecosystems"
+    topic: "Forest Ecosystems"
   }
 ];
 
@@ -75,7 +77,9 @@ export default function ResourcesPage() {
               <CardFooter className="mt-auto">
                 <Button className="w-full" asChild>
                   {resource.type === 'Quiz' ? (
-                     <Link href={`/student/quiz/${encodeURIComponent(resource.quizTopic || resource.title)}`}>Start Quiz</Link>
+                     <Link href={`/student/quiz/${encodeURIComponent(resource.topic)}`}>Start Quiz</Link>
+                  ) : resource.type === 'Article' ? (
+                     <Link href={`/student/article/${encodeURIComponent(resource.topic)}`}>Read Article</Link>
                   ) : (
                     <Link href="#">View Resource</Link>
                   )}

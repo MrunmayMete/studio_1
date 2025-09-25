@@ -1,3 +1,4 @@
+
 export type UserRole = "student" | "teacher";
 
 export interface User {
@@ -58,4 +59,18 @@ export type QuizQuestion = {
 export type Quiz = {
   topic: string;
   questions: QuizQuestion[];
+};
+
+export type ArticleInput = {
+  topic: string;
+};
+
+export type ArticleParagraph = {
+  paragraph: string;
+  questions: QuizQuestion[];
+};
+
+export type Article = {
+  title: string;
+  paragraphs: ArticleParagraph[];
 };
