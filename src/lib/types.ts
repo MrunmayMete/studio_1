@@ -43,3 +43,19 @@ export interface EcoTask {
   status: "pending" | "approved" | "rejected";
   submittedAt: string;
 }
+
+export type QuizInput = {
+  topic: string;
+  count: number;
+};
+
+export type QuizQuestion = {
+  question: string;
+  options: string[];
+  correctAnswer: string;
+};
+
+export type Quiz = {
+  topic: string;
+  questions: QuizQuestion[];
+};

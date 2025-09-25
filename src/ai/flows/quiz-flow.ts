@@ -5,31 +5,27 @@
  * @fileOverview A Genkit flow for generating quizzes.
  *
  * - generateQuiz - A function that generates a quiz on a given topic.
- * - QuizInput - The input type for the quiz generation flow.
- * - Quiz - The output type for the quiz generation flow.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
+import type { Quiz, QuizInput } from '@/lib/types';
 
-export const QuizInputSchema = z.object({
-  topic: z.string().describe('The topic for the quiz questions.'),
-  count: z.number().describe('The number of questions to generate.'),
-});
-export type QuizInput = z.infer<typeof QuizInputSchema>;
-
-export const QuizQuestionSchema = z.object({
+const QuizQuestionSchema = z.object({
     question: z.string().describe('The quiz question.'),
     options: z.array(z.string()).describe('A list of 4 possible answers.'),
     correctAnswer: z.string().describe('The correct answer from the options.'),
 });
-export type QuizQuestion = z.infer<typeof QuizQuestionSchema>;
 
-export const QuizSchema = z.object({
+const QuizSchema = z.object({
   topic: z.string().describe('The topic of the quiz.'),
   questions: z.array(QuizQuestionSchema).describe('The list of quiz questions.'),
 });
-export type Quiz = z.infer<typeof QuizSchema>;
+
+const QuizInputSchema = z.object({
+  topic: z.string().describe('The topic for the quiz questions.'),
+  count: z.number().describe('The number of questions to generate.'),
+});
 
 export async function generateQuiz(input: QuizInput): Promise<Quiz> {
   return generateQuizFlow(input);
