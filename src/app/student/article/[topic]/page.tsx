@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { summarizeTopic } from '@/ai/flows/summarize-topic-flow';
 import { useToast } from '@/hooks/use-toast';
@@ -38,12 +38,14 @@ type Status = 'loading' | 'active' | 'completed' | 'error';
 function Question({
   question,
   onAnswer,
+  isAnswered,
 }: {
   question: QuizQuestion;
   onAnswer: (isCorrect: boolean) => void;
+  isAnswered: boolean;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(isAnswered);
 
   const handleSelect = (value: string) => {
     if (submitted) return;
@@ -70,8 +72,8 @@ function Question({
           }
           return (
             <div key={option} className={`flex items-center space-x-3 rounded-md border p-3 transition-all ${indicator}`}>
-              <RadioGroupItem value={option} id={option} disabled={submitted} />
-              <Label htmlFor={option} className="flex-1 cursor-pointer">
+              <RadioGroupItem value={option} id={`${question.question}-${option}`} disabled={submitted} />
+              <Label htmlFor={`${question.question}-${option}`} className="flex-1 cursor-pointer">
                 {option}
               </Label>
               {submitted &&
@@ -95,49 +97,19 @@ function Question({
 
 function Paragraph({
   item,
-  index,
-  onParagraphViewed,
+  paragraphIndex,
+  answeredState,
+  onQuestionAnswered
 }: {
   item: ArticleParagraph;
-  index: number;
-  onParagraphViewed: (index: number) => void;
+  paragraphIndex: number;
+  answeredState: boolean[];
+  onQuestionAnswered: (paragraphIndex: number, questionIndex: number) => void;
 }) {
-  const [answered, setAnswered] = useState([false, false]);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          onParagraphViewed(index);
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
-    };
-  }, [index, onParagraphViewed]);
-
-  const handleAnswer = (questionIndex: number) => {
-    setAnswered((prev) => {
-      const newAnswered = [...prev];
-      newAnswered[questionIndex] = true;
-      return newAnswered;
-    });
-  };
-
-  const allAnswered = answered.every(Boolean);
+  const allAnswered = answeredState.every(Boolean);
 
   return (
-    <div ref={ref} className="space-y-4 py-8">
+    <div className="space-y-4 py-8">
       <p className="leading-relaxed text-foreground/90">{item.paragraph}</p>
       {allAnswered && (
          <Alert className="border-green-500 bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300">
@@ -157,11 +129,13 @@ function Paragraph({
             <AccordionContent className="space-y-6 pt-4">
               <Question
                 question={item.questions[0]}
-                onAnswer={() => handleAnswer(0)}
+                onAnswer={() => onQuestionAnswered(paragraphIndex, 0)}
+                isAnswered={answeredState[0]}
               />
               <Question
                 question={item.questions[1]}
-                onAnswer={() => handleAnswer(1)}
+                onAnswer={() => onQuestionAnswered(paragraphIndex, 1)}
+                isAnswered={answeredState[1]}
               />
             </AccordionContent>
           </AccordionItem>
@@ -179,8 +153,13 @@ export default function ArticlePage() {
 
   const [status, setStatus] = useState<Status>('loading');
   const [article, setArticle] = useState<Article | null>(null);
-  const { viewedParagraphs, markAsViewed, hasViewedAll, resetProgress } =
+
+  const totalQuestions = useMemo(() => (article?.paragraphs.length ?? 0) * 2, [article]);
+
+  const { answeredQuestions, markAsAnswered, hasAnsweredAll, resetProgress } =
     useReadingProgress(topic, article?.paragraphs.length ?? 0);
+
+  const [answeredState, setAnsweredState] = useState<boolean[][]>([]);
 
   useEffect(() => {
     async function fetchArticle() {
@@ -190,6 +169,13 @@ export default function ArticlePage() {
         const result = await summarizeTopic({ topic });
         if (result && result.paragraphs.length > 0) {
           setArticle(result);
+          const initialAnsweredState = result.paragraphs.map(p =>
+            p.questions.map((_, qIndex) => {
+              const pIndex = result.paragraphs.indexOf(p);
+              return answeredQuestions.includes(`${pIndex}-${qIndex}`);
+            })
+          );
+          setAnsweredState(initialAnsweredState);
           setStatus('active');
         } else {
           throw new Error('Failed to generate article content.');
@@ -204,17 +190,25 @@ export default function ArticlePage() {
     }
   }, [topic, toast, resetProgress]);
 
-  useEffect(() => {
-      if (status === 'active' && hasViewedAll()) {
-          setStatus('completed');
-          toast({
-              title: "Resource Completed!",
-              description: "You've earned 5 Eco Points!",
-          });
-      }
-  }, [viewedParagraphs, status, hasViewedAll, toast]);
+  const handleQuestionAnswered = (paragraphIndex: number, questionIndex: number) => {
+    markAsAnswered(paragraphIndex, questionIndex);
+    setAnsweredState(prev => {
+      const newState = [...prev];
+      newState[paragraphIndex][questionIndex] = true;
+      return newState;
+    });
+  };
 
-
+  const handleCompleteReading = () => {
+    if (hasAnsweredAll(article?.paragraphs.length ?? 0)) {
+      setStatus('completed');
+      toast({
+        title: "Resource Completed!",
+        description: "You've earned 5 Eco Points!",
+      });
+    }
+  };
+  
   if (status === 'loading') {
     return (
       <div className="container mx-auto p-4 md:p-8">
@@ -261,7 +255,7 @@ export default function ArticlePage() {
                     <PartyPopper className="h-12 w-12 text-green-600 dark:text-green-400" />
                 </div>
                 <CardTitle className="font-headline text-4xl">Article Complete!</CardTitle>
-                <CardDescription>You've successfully finished reading about {topic}.</CardDescription>
+                <CardDescription>You've successfully finished reading and answering questions about {topic}.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
                 <p className="text-xl">Great job expanding your knowledge!</p>
@@ -288,11 +282,26 @@ export default function ArticlePage() {
             <Paragraph
               key={i}
               item={p}
-              index={i}
-              onParagraphViewed={markAsViewed}
+              paragraphIndex={i}
+              answeredState={answeredState[i] || [false, false]}
+              onQuestionAnswered={handleQuestionAnswered}
             />
           ))}
         </main>
+        <footer className="mt-8 border-t pt-8 text-center">
+           <Button
+            size="lg"
+            onClick={handleCompleteReading}
+            disabled={!hasAnsweredAll(article?.paragraphs.length ?? 0)}
+          >
+            Complete Reading
+          </Button>
+          {!hasAnsweredAll(article?.paragraphs.length ?? 0) && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              Answer all questions to complete the article.
+            </p>
+          )}
+        </footer>
       </div>
     </div>
   );
