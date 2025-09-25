@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import Image from "next/image";
-import { Logo } from "@/components/shared/logo";
 
 export default function Home() {
   return (
@@ -16,10 +15,9 @@ export default function Home() {
       <div className="relative flex min-h-screen flex-col items-center justify-center p-4">
         <Card className="w-full max-w-sm rounded-2xl border-2 border-primary/20 bg-card/80 shadow-2xl backdrop-blur-sm">
           <CardHeader className="items-center text-center">
-            <Logo iconSize="w-48 h-24 mb-4" />
-            <CardTitle className="font-headline text-5xl text-primary sr-only">
+            <h1 className="font-headline text-5xl text-primary mb-4">
               EcoVIdya
-            </CardTitle>
+            </h1>
             <CardDescription className="pt-2 text-base text-foreground/80">
               The Green Guardian Quest
             </CardDescription>

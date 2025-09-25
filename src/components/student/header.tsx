@@ -5,7 +5,6 @@ import { Award, Flame, LogOut, Menu, Sprout, Star, Users } from "lucide-react";
 import Link from "next/link";
 import { students } from "@/lib/mock-data";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Logo } from "../shared/logo";
 
 const student = students[0];
 
@@ -23,7 +22,7 @@ export function StudentHeader() {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
       <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
-        <Logo iconSize="h-6 w-6" textSize="text-2xl" />
+        <Link href="/" className="font-headline text-2xl text-primary font-bold">EcoVIdya</Link>
         <Link href="/student/dashboard" className="text-foreground transition-colors hover:text-foreground font-bold">
           Dashboard
         </Link>
@@ -41,7 +40,7 @@ export function StudentHeader() {
         </SheetTrigger>
         <SheetContent side="left">
           <nav className="grid gap-6 text-lg font-medium">
-             <Logo iconSize="h-6 w-6" textSize="text-2xl" />
+             <Link href="/" className="font-headline text-2xl text-primary font-bold">EcoVIdya</Link>
             <Link href="/student/dashboard" className="hover:text-foreground">
               Dashboard
             </Link>
