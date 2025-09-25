@@ -1,3 +1,5 @@
+"use client";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib/utils";
@@ -22,7 +24,7 @@ export function StudentHeader() {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
       <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
-        <Link href="/" className="font-headline text-2xl text-primary font-bold">EcoVidya</Link>
+        <Link href="/student/dashboard" className="font-headline text-2xl text-primary font-bold">EcoVidya</Link>
         <Link href="/student/dashboard" className="text-foreground transition-colors hover:text-foreground font-bold">
           Dashboard
         </Link>
@@ -41,7 +43,7 @@ export function StudentHeader() {
         <SheetContent side="left">
           <SheetHeader>
             <SheetTitle>
-                <Link href="/" className="font-headline text-2xl text-primary font-bold">EcoVidya</Link>
+                <Link href="/student/dashboard" className="font-headline text-2xl text-primary font-bold">EcoVidya</Link>
             </SheetTitle>
           </SheetHeader>
           <nav className="grid gap-6 text-lg font-medium mt-4">
