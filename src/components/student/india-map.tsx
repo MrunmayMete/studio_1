@@ -7,34 +7,34 @@ import { Star } from "lucide-react";
 import { students } from "@/lib/mock-data";
 
 const mapLevels = [
-    { id: 1, name: "Itanagar", pos: { x: 730, y: 310 }, completed: true },
-    { id: 2, name: "Kohima", pos: { x: 760, y: 340 }, completed: false },
-    { id: 3, name: "Imphal", pos: { x: 740, y: 360 }, completed: false },
-    { id: 4, name: "Aizawl", pos: { x: 715, y: 390 }, completed: false },
-    { id: 5, name: "Agartala", pos: { x: 690, y: 380 }, completed: false },
-    { id: 6, name: "Shillong", pos: { x: 685, y: 350 }, completed: false },
-    { id: 7, name: "Dispur", pos: { x: 680, y: 330 }, completed: false },
-    { id: 8, name: "Gangtok", pos: { x: 630, y: 310 }, completed: false },
-    { id: 9, name: "Kolkata", pos: { x: 620, y: 410 }, completed: false },
-    { id: 10, name: "Bhubaneswar", pos: { x: 560, y: 470 }, completed: false },
-    { id: 11, name: "Ranchi", pos: { x: 560, y: 395 }, completed: false },
-    { id: 12, name: "Patna", pos: { x: 555, y: 350 }, completed: false },
-    { id: 13, name: "Lucknow", pos: { x: 450, y: 325 }, completed: false },
-    { id: 14, name: "Raipur", pos: { x: 490, y: 450 }, completed: false },
-    { id: 15, name: "Hyderabad", pos: { x: 380, y: 530 }, completed: false },
-    { id: 16, name: "Amaravati", pos: { x: 430, y: 560 }, completed: false },
-    { id: 17, name: "Chennai", pos: { x: 420, y: 650 }, completed: false },
-    { id: 18, name: "Bengaluru", pos: { x: 340, y: 640 }, completed: false },
-    { id: 19, name: "Thiruvananthapuram", pos: { x: 335, y: 735 }, completed: false },
-    { id: 20, name: "Panaji", pos: { x: 280, y: 590 }, completed: false },
-    { id: 21, name: "Mumbai", pos: { x: 260, y: 500 }, completed: false },
-    { id: 22, name: "Gandhinagar", pos: { x: 250, y: 400 }, completed: false },
-    { id: 23, name: "Bhopal", pos: { x: 360, y: 410 }, completed: false },
-    { id: 24, name: "Jaipur", pos: { x: 310, y: 335 }, completed: false },
-    { id: 25, name: "Delhi", pos: { x: 345, y: 285 }, completed: false },
-    { id: 26, name: "Dehradun", pos: { x: 380, y: 255 }, completed: false },
-    { id: 27, name: "Chandigarh", pos: { x: 340, y: 250 }, completed: false },
-    { id: 28, name: "Shimla", pos: { x: 360, y: 230 }, completed: false },
+    { id: 1, name: "Itanagar", pos: { x: 880, y: 320 }, completed: true },
+    { id: 2, name: "Kohima", pos: { x: 910, y: 355 }, completed: false },
+    { id: 3, name: "Imphal", pos: { x: 890, y: 380 }, completed: false },
+    { id: 4, name: "Aizawl", pos: { x: 865, y: 410 }, completed: false },
+    { id: 5, name: "Agartala", pos: { x: 840, y: 400 }, completed: false },
+    { id: 6, name: "Shillong", pos: { x: 835, y: 370 }, completed: false },
+    { id: 7, name: "Dispur", pos: { x: 830, y: 340 }, completed: false },
+    { id: 8, name: "Gangtok", pos: { x: 770, y: 310 }, completed: false },
+    { id: 9, name: "Kolkata", pos: { x: 760, y: 440 }, completed: false },
+    { id: 10, name: "Bhubaneswar", pos: { x: 700, y: 500 }, completed: false },
+    { id: 11, name: "Ranchi", pos: { x: 690, y: 415 }, completed: false },
+    { id: 12, name: "Patna", pos: { x: 685, y: 370 }, completed: false },
+    { id: 13, name: "Lucknow", pos: { x: 580, y: 335 }, completed: false },
+    { id: 14, name: "Raipur", pos: { x: 620, y: 480 }, completed: false },
+    { id: 15, name: "Bhopal", pos: { x: 490, y: 420 }, completed: false },
+    { id: 16, name: "Hyderabad", pos: { x: 510, y: 560 }, completed: false },
+    { id: 17, name: "Amaravati", pos: { x: 560, y: 590 }, completed: false },
+    { id: 18, name: "Chennai", pos: { x: 550, y: 680 }, completed: false },
+    { id: 19, "name": "Thiruvananthapuram", pos: { x: 490, y: 775 }, completed: false },
+    { id: 20, name: "Bengaluru", pos: { x: 470, y: 670 }, completed: false },
+    { id: 21, name: "Panaji", pos: { x: 410, y: 610 }, completed: false },
+    { id: 22, name: "Mumbai", pos: { x: 390, y: 520 }, completed: false },
+    { id: 23, name: "Gandhinagar", pos: { x: 380, y: 410 }, completed: false },
+    { id: 24, name: "Jaipur", pos: { x: 440, y: 345 }, completed: false },
+    { id: 25, name: "Delhi", pos: { x: 475, y: 295 }, completed: false },
+    { id: 26, name: "Dehradun", pos: { x: 510, y: 265 }, completed: false },
+    { id: 27, name: "Chandigarh", pos: { x: 470, y: 250 }, completed: false },
+    { id: 28, name: "Shimla", pos: { x: 490, y: 230 }, completed: false },
 ];
 
 const student = students[0];
@@ -58,7 +58,7 @@ export function IndiaMap() {
                     <CardDescription>You have completed your quest across India. Congratulations!</CardDescription>
                 )}
             </CardHeader>
-            <CardContent className="relative flex h-[500px] items-center justify-center p-0 md:h-[600px]">
+            <CardContent className="relative flex h-[500px] items-center justify-center p-0 md:h-[600px] lg:h-[700px]">
                 {mapBg && (
                     <Image 
                         src={mapBg.imageUrl} 
@@ -70,7 +70,7 @@ export function IndiaMap() {
                 )}
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 800 800"
+                    viewBox="0 0 1000 800"
                     className="absolute inset-0 h-full w-full"
                 >
                     <style>
@@ -93,7 +93,7 @@ export function IndiaMap() {
                     </style>
                     
                     <path
-                        d="M 730 310 L 760 340 L 740 360 L 715 390 L 690 380 L 685 350 L 680 330 L 630 310 L 620 410 L 560 470 L 560 395 L 555 350 L 450 325 L 490 450 L 380 530 L 430 560 L 420 650 L 340 640 L 335 735 L 280 590 L 260 500 L 250 400 L 360 410 L 310 335 L 345 285 L 380 255 L 340 250 L 360 230"
+                        d="M 880 320 L 910 355 L 890 380 L 865 410 L 840 400 L 835 370 L 830 340 L 770 310 L 760 440 L 700 500 L 690 415 L 685 370 L 580 335 L 620 480 L 490 420 L 510 560 L 560 590 L 550 680 L 490 775 L 470 670 L 410 610 L 390 520 L 380 410 L 440 345 L 475 295 L 510 265 L 470 250 L 490 230"
                         stroke="hsl(var(--accent) / 0.7)"
                         strokeWidth="6"
                         fill="none"
@@ -127,7 +127,7 @@ export function IndiaMap() {
                                         className={cn({"pulse-node": isNext})}
                                     />
                                 )}
-                                <text x={level.pos.x} y={level.pos.y + 32} textAnchor="middle" className="fill-foreground font-bold text-sm pointer-events-none drop-shadow-sm">
+                                <text x={level.pos.x} y={level.pos.y + 32} textAnchor="middle" className="fill-foreground font-bold text-xs pointer-events-none drop-shadow-sm">
                                     {level.name}
                                 </text>
                             </g>
