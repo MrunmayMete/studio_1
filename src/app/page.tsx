@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import Image from "next/image";
-import placeholderImage from "@/lib/placeholder-images.json";
 import { Logo } from "@/components/shared/logo";
 
 export default function Home() {
