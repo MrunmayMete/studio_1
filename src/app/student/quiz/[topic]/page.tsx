@@ -67,9 +67,11 @@ export default function QuizPage() {
       return;
     }
 
+    let updatedScore = score;
     const isCorrect = selectedAnswer === questions[currentQuestionIndex].correctAnswer;
     if (isCorrect) {
-      setScore(prev => prev + 1);
+      updatedScore = score + 1;
+      setScore(updatedScore);
     }
     setShowResult(true);
 
@@ -82,7 +84,7 @@ export default function QuizPage() {
         setStatus('completed');
         toast({
           title: "Quiz Completed!",
-          description: `You earned 5 Eco Points!`,
+          description: `You earned ${updatedScore} Eco Points!`,
         });
       }
     }, 1500);
@@ -143,7 +145,7 @@ export default function QuizPage() {
             <CardContent className="space-y-4">
                 <p className="text-xl">Your Score:</p>
                 <p className="text-6xl font-bold text-primary">{score} / {questions.length}</p>
-                <Badge>+5 Eco Points Earned!</Badge>
+                <Badge>+{score} Eco Points Earned!</Badge>
             </CardContent>
             <CardFooter className="flex-col gap-4">
                  <Button onClick={() => router.push('/student/resources')}>Back to Resources</Button>
