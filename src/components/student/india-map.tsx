@@ -50,7 +50,7 @@ export function IndiaMap() {
                         src={mapBg.imageUrl} 
                         alt={mapBg.imageHint} 
                         fill
-                        className="object-cover opacity-10"
+                        className="object-contain opacity-20"
                         data-ai-hint={mapBg.imageHint}
                     />
                 )}
