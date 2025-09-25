@@ -3,7 +3,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib/utils";
-import { Award, Flame, LogOut, Menu, Sprout, Star, Users } from "lucide-react";
+import { Award, BookOpen, Flame, LogOut, Menu, Sprout, Star, TasksIcon, ListChecks } from "lucide-react";
 import Link from "next/link";
 import { students } from "@/lib/mock-data";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -25,8 +25,14 @@ export function StudentHeader() {
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
       <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
         <Link href="/student/dashboard" className="font-headline text-2xl text-primary font-bold">EcoVidya</Link>
-        <Link href="/student/dashboard" className="text-foreground transition-colors hover:text-foreground font-bold">
+        <Link href="/student/dashboard" className="text-muted-foreground transition-colors hover:text-foreground">
           Dashboard
+        </Link>
+        <Link href="/student/tasks" className="text-muted-foreground transition-colors hover:text-foreground">
+          Tasks
+        </Link>
+        <Link href="/student/resources" className="text-muted-foreground transition-colors hover:text-foreground">
+          Resources
         </Link>
         <Link href="/leaderboard" className="text-muted-foreground transition-colors hover:text-foreground">
           Leaderboard
@@ -49,6 +55,12 @@ export function StudentHeader() {
           <nav className="grid gap-6 text-lg font-medium mt-4">
             <Link href="/student/dashboard" className="hover:text-foreground">
               Dashboard
+            </Link>
+            <Link href="/student/tasks" className="text-muted-foreground hover:text-foreground">
+              Tasks
+            </Link>
+             <Link href="/student/resources" className="text-muted-foreground hover:text-foreground">
+              Resources
             </Link>
             <Link href="/leaderboard" className="text-muted-foreground hover:text-foreground">
               Leaderboard
