@@ -16,7 +16,7 @@ export default function Home() {
         <Card className="w-full max-w-sm rounded-2xl border-2 border-primary/20 bg-card/80 shadow-2xl backdrop-blur-sm">
           <CardHeader className="items-center text-center">
             <h1 className="font-headline text-5xl text-primary mb-4">
-              EcoVIdya
+              EcoVidya
             </h1>
             <CardDescription className="pt-2 text-base text-foreground/80">
               The Green Guardian Quest

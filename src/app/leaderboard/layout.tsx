@@ -9,7 +9,7 @@ export default function LeaderboardLayout({
   return (
     <div className="flex min-h-screen w-full flex-col items-center bg-muted/40">
         <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
-            <Link href="/" className="font-headline text-2xl text-primary font-bold">EcoVIdya</Link>
+            <Link href="/" className="font-headline text-2xl text-primary font-bold">EcoVidya</Link>
             <div>
                  <Button asChild>
                     <Link href="/login">Dashboard Login</Link>

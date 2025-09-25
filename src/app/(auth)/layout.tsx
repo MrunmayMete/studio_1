@@ -16,7 +16,7 @@ export default function AuthLayout({
       />
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-6 flex justify-center h-24">
-            <h1 className="font-headline text-5xl text-primary">EcoVIdya</h1>
+            <h1 className="font-headline text-5xl text-primary">EcoVidya</h1>
         </div>
         <Card className="rounded-2xl shadow-xl">
             {children}
