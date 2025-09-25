@@ -35,9 +35,6 @@ export default function Home() {
             </Link>
           </CardContent>
           <CardFooter className="flex justify-center">
-             <Link href="/leaderboard" passHref>
-              <Button variant="link" className="text-primary">View Leaderboard</Button>
-            </Link>
           </CardFooter>
         </Card>
       </div>
