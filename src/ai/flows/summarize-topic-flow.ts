@@ -8,8 +8,13 @@
  */
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { QuizQuestionSchema } from './quiz-flow';
 import type { Article, ArticleInput } from '@/lib/types';
+
+const QuizQuestionSchema = z.object({
+    question: z.string().describe('The quiz question.'),
+    options: z.array(z.string()).describe('A list of 4 possible answers.'),
+    correctAnswer: z.string().describe('The correct answer from the options.'),
+});
 
 const ArticleParagraphSchema = z.object({
   paragraph: z.string().describe('A paragraph of content for the article.'),
