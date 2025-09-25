@@ -4,7 +4,7 @@ import { getInitials } from "@/lib/utils";
 import { LogOut, Menu, Star, Users } from "lucide-react";
 import Link from "next/link";
 import { teachers } from "@/lib/mock-data";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const teacher = teachers[0];
 
@@ -29,8 +29,12 @@ export function TeacherHeader() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left">
-          <nav className="grid gap-6 text-lg font-medium">
-             <Link href="/" className="font-headline text-2xl text-primary font-bold">EcoVidya</Link>
+           <SheetHeader>
+            <SheetTitle>
+                <Link href="/" className="font-headline text-2xl text-primary font-bold">EcoVidya</Link>
+            </SheetTitle>
+          </SheetHeader>
+          <nav className="grid gap-6 text-lg font-medium mt-4">
             <Link href="/teacher/dashboard" className="hover:text-foreground">
               Dashboard
             </Link>
