@@ -30,6 +30,7 @@ export function IndiaMap() {
                         alt={mapBg.imageHint} 
                         fill
                         className="object-cover opacity-10"
+                        data-ai-hint={mapBg.imageHint}
                     />
                 )}
                 <svg
